@@ -1,0 +1,11 @@
+{
+  "name": "zuplo-graphql-example",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "zuplo dev",
+    "test": "zuplo test",
+    "docs": "npm run dev --workspace docs"
+  },
+  "workspaces": ["docs"]
+}

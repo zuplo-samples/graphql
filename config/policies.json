@@ -1,0 +1,40 @@
+{
+  "policies": [
+    {
+      "name": "graphql-cache",
+      "policyType": "graphql-cache-inbound",
+      "handler": {
+        "export": "GraphQLCacheInboundPolicy",
+        "module": "$import(@zuplo/graphql)",
+        "options": {
+          "cacheName": "graphql-responses",
+          "ttlSeconds": 60
+        }
+      }
+    },
+    {
+      "name": "graphql-depth-limit",
+      "policyType": "graphql-complexity-limit-inbound",
+      "handler": {
+        "export": "GraphQLComplexityLimitInboundPolicy",
+        "module": "$import(@zuplo/graphql)",
+        "options": {
+          "useDepthLimit": {
+            "depthLimit": 15
+          }
+        }
+      }
+    },
+    {
+      "name": "graphql-analytics",
+      "policyType": "graphql-analytics-outbound",
+      "handler": {
+        "export": "GraphqlAnalyticsOutboundPolicy",
+        "module": "$import(@zuplo/runtime)",
+        "options": {
+          "logErrors": true
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  // Zuplo project configuration.
+  // https://zuplo.com/docs/articles/zuplo-json
+  "version": 1,
+  "compatibilityDate": "2026-06-01",
+  "projectType": "managed-edge"
+}

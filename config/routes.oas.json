@@ -1,0 +1,32 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "GraphQL Gateway",
+    "version": "1.0.0",
+    "description": "A Zuplo gateway that proxies a public GraphQL API with edge caching, query depth limiting, and operation analytics."
+  },
+  "paths": {
+    "/graphql": {
+      "post": {
+        "summary": "GraphQL Endpoint",
+        "description": "Proxies GraphQL operations to the upstream API. Caches identical queries at the edge, rejects overly nested queries, and reports failed operations to GraphQL analytics.",
+        "x-graphql": true,
+        "x-zuplo-route": {
+          "corsPolicy": "anything-goes",
+          "handler": {
+            "export": "urlRewriteHandler",
+            "module": "$import(@zuplo/runtime)",
+            "options": {
+              "rewritePattern": "https://countries.trevorblades.com/"
+            }
+          },
+          "policies": {
+            "inbound": ["graphql-depth-limit", "graphql-cache"],
+            "outbound": ["graphql-analytics"]
+          }
+        },
+        "operationId": "graphql-proxy"
+      }
+    }
+  }
+}
