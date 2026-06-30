@@ -1,0 +1,17 @@
+node_modules
+dist
+.zuplo
+
+# Local environment variables (do not commit)
+.env
+.env.zuplo
+.env.local
+
+# Logs
+*.log
+npm-debug.log*
+
+# Editor / OS
+.DS_Store
+.idea
+.vscode
